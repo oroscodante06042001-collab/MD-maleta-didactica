@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maleta Didáctica · Planificación Académica</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@9.7.1/dist/index.iife.js"></script>
+</head>
+<body>
+    <header class="header-principal">
+        <div class="header-contenido">
+            <div class="marca">
+                <div class="marca-linea">SISTEMA ACADÉMICO</div>
+                <h1>Maleta <span>Didáctica</span></h1>
+                <p>Generador inteligente de planificación, evaluación y secuencias didácticas</p>
+            </div>
+            <div class="header-derecha">
+                <div class="institucion">UNIVERSIDAD PRIVADA</div>
+                <div class="metodologia">SOCIOFORMACIÓN · PLANIFICACIÓN ACADÉMICA</div>
+            </div>
+        </div>
+    </header>
+    <main class="contenedor">
+        <section class="panel-formulario">
+            <div class="cabecera-panel">
+                <div>
+                    <span class="eyebrow">CONFIGURACIÓN ACADÉMICA</span>
+                    <h2>Diseño de la maleta didáctica</h2>
+                    <p>Introduce los datos disponibles y adjunta el programa analítico. El sistema analizará contenidos, competencias, criterios, ponderaciones y evidencias para construir la planificación académica.</p>
+                </div>
+                <div class="badge-ia">IA ASISTIDA</div>
+            </div>
+            <div class="titulo-bloque-form">
+                <span class="numero-bloque">01</span>
+                <div>
+                    <h3>Información académica</h3>
+                    <p>Identificación general de la asignatura y responsable académico.</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="campo">
+                    <label for="asignatura">ASIGNATURA Y SIGLA</label>
+                    <input id="asignatura" type="text" placeholder="Ej.: Materia Asignada (MAT-0210)">
+                </div>
+                <div class="campo">
+                    <label for="docente">DOCENTE</label>
+                    <input id="docente" type="text" placeholder="Ej.: Ing. Juan Perez">
+                </div>
+            </div>
+            <div class="titulo-bloque-form espacio-superior">
+                <span class="numero-bloque">02</span>
+                <div>
+                    <h3>Contextualización socioformativa</h3>
+                    <p>Relaciona la asignatura con una situación profesional o sector concreto.</p>
+                </div>
+            </div>
+            <div class="panel-contexto">
+                <div class="flujo-contexto">
+                    <span>CONTEXTO</span>
+                    <b>→</b>
+                    <span>PROBLEMA</span>
+                    <b>→</b>
+                    <span>PROYECTO</span>
+                    <b>→</b>
+                    <span>ACTIVIDADES</span>
+                </div>
+                <div class="grid-2">
+                    <div class="campo">
+                        <label for="zona">ZONA / SECTOR DEL CONTEXTO</label>
+                        <input id="zona" type="text" placeholder="Ej.: industria manufacturera de Santa Cruz">
+                    </div>
+                    <div class="campo">
+                        <label for="enfoque">ENFOQUE O IDEA CENTRAL</label>
+                        <input id="enfoque" type="text" placeholder="Ej.: toma de decisiones basada en datos">
+                    </div>
+                </div>
+            </div>
+            <div class="titulo-bloque-form espacio-superior">
+                <span class="numero-bloque">03</span>
+                <div>
+                    <h3>Configuración de la secuencia</h3>
+                    <p>Define la cantidad de actividades y evaluaciones escritas.</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="campo">
+                    <label for="actividades">N.º TOTAL DE ACTIVIDADES</label>
+                    <input id="actividades" type="number" value="7" min="2" max="20">
+                    <small>Incluye actividades, exámenes y TFI. La última actividad será siempre el TFI.</small>
+                </div>
+                <div class="campo">
+                    <label for="examenes">VALORACIONES / EXÁMENES ESCRITOS</label>
+                    <input id="examenes" type="number" value="2" min="0" max="10">
+                    <small>Los exámenes forman parte del total de actividades.</small>
+                </div>
+            </div>
+            <div class="titulo-bloque-form espacio-superior">
+                <span class="numero-bloque">04</span>
+                <div>
+                    <h3>Programa analítico</h3>
+                    <p>Puedes escribir información adicional y/o adjuntar el documento oficial.</p>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="programa">TEXTO / INSTRUCCIONES COMPLEMENTARIAS</label>
+                <textarea id="programa" placeholder="Escribe cualquier instrucción, competencia, contenido o información complementaria..."></textarea>
+            </div>
+            <div class="archivo-zone">
+                <input id="pdfPrograma" type="file" accept=".pdf,application/pdf" hidden>
+                <label for="pdfPrograma" class="archivo-label">
+                    <div class="archivo-icono">+</div>
+                    <div>
+                        <strong>Adjuntar programa analítico</strong>
+                        <span>Documento PDF · máximo 15 MB</span>
+                    </div>
+                </label>
+                <div id="nombreArchivo" class="archivo-nombre"></div>
+            </div>
+            <div id="error" class="mensaje-error oculto"></div>
+            <div class="acciones-form">
+                <button id="btnGenerar" class="btn btn-generar" type="button">Generar maleta completa</button>
+                <button id="btnLimpiar" class="btn btn-limpiar" type="button">Limpiar</button>
+            </div>
+            <div id="cargando" class="constructor oculto">
+                <div class="constructor-cabecera">
+                    <div>
+                        <span class="eyebrow">PROCESAMIENTO ACADÉMICO</span>
+                        <h3>Construyendo la maleta...</h3>
+                    </div>
+                    <div class="spinner"></div>
+                </div>
+                <div class="pasos">
+                    <div class="paso activo">
+                        <span></span>
+                        Analizando programa analítico y criterios
+                    </div>
+                    <div class="paso activo">
+                        <span></span>
+                        Construyendo fundamentos del proyecto
+                    </div>
+                    <div class="paso activo">
+                        <span></span>
+                        Diseñando secuencia didáctica
+                    </div>
+                    <div class="paso activo">
+                        <span></span>
+                        Generando actividades y consignas
+                    </div>
+                    <div class="paso activo">
+                        <span></span>
+                        Elaborando criterios y rúbricas
+                    </div>
+                    <div class="paso activo">
+                        <span></span>
+                        Validando ponderaciones y puntajes
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="resultado" class="resultado oculto">
+            <div class="resultado-toolbar">
+                <div>
+                    <span class="eyebrow">DOCUMENTO GENERADO</span>
+                    <h2>Maleta didáctica completa</h2>
+                    <p>Revisa la planificación antes de exportarla.</p>
+                </div>
+                <div class="acciones-exportacion">
+                    <button id="btnPDF" type="button" class="btn btn-pdf">Descargar PDF</button>
+                    <button id="btnWord" type="button" class="btn btn-word">Descargar Word</button>
+                </div>
+            </div>
+            <div id="documentoPDF" class="documento-pdf"></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div>Maleta Didáctica · Sistema de planificación académica</div>
+        <span>Herramienta de apoyo a la gestión docente</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
